@@ -1,4 +1,4 @@
--- CashMatcher schema. Run once in Supabase Dashboard > SQL Editor.
+-- CashMatcher schema. Safe to re-run. Run in Supabase Dashboard > SQL Editor.
 create extension if not exists "pgcrypto";
 
 create table if not exists public.profiles (
@@ -50,10 +50,15 @@ alter table public.subscriptions enable row level security;
 alter table public.contact_messages enable row level security;
 
 -- Users read/write only their own rows. Plan changes are NOT user-writable (see profiles policy below).
+drop policy if exists "own profile read" on public.profiles;
+drop policy if exists "own profile update" on public.profiles;
+drop policy if exists "own subscriptions read" on public.subscriptions;
+drop policy if exists "anyone can send contact" on public.contact_messages;
 create policy "own profile read" on public.profiles for select using (auth.uid() = id);
 create policy "own profile update" on public.profiles for update using (auth.uid() = id) with check (auth.uid() = id);
 do $$ declare t text; begin
   foreach t in array array['invoices','payments','matches','usage_events','notifications'] loop
+    execute format('drop policy if exists "own %1$s" on public.%1$s', t);
     execute format('create policy "own %1$s" on public.%1$s for all using (auth.uid() = user_id) with check (auth.uid() = user_id)', t);
   end loop; end $$;
 create policy "own subscriptions read" on public.subscriptions for select using (auth.uid() = user_id);
