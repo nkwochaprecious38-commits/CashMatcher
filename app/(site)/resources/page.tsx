@@ -1,0 +1,9 @@
+import { RESOURCES, FAQ } from "@/lib/content";
+export const metadata = { title: "Resources" };
+export default function Resources() {
+  return (<><section className="bg-gradient-to-br from-navy-900 to-navy py-16 text-white"><div className="container-x"><h1 className="text-4xl font-extrabold md:text-5xl">Resources</h1><p className="mt-4 max-w-2xl text-xl text-slate-200">Guides, checklists and templates for receivables teams.</p></div></section>
+    <section className="container-x py-16"><div className="grid gap-5 md:grid-cols-3">{RESOURCES.map((r) => <article key={r.title} className="card"><p className="text-xs font-bold uppercase text-teal">{r.type}</p><h2 className="mt-2 font-bold text-navy">{r.title}</h2><p className="mt-1 text-sm text-slate-600">{r.d}</p></article>)}</div></section>
+    <section id="cases" className="bg-slate-50 py-16"><div className="container-x"><h2 className="h-section">Example scenarios</h2><p className="mt-2 text-slate-600">Illustrative walk-throughs, not customer results.</p>
+      <div className="mt-6 grid gap-5 md:grid-cols-3">{[["Bundled remittance", "One wire covers three invoices; the engine finds the combination."], ["Short-pay", "A payment is 2% under; it is flagged as a deduction for review."], ["Messy payer name", "AI suggests the right customer from an abbreviated memo."]].map(([t, d]) => <div key={t} className="card"><h3 className="font-bold text-navy">{t}</h3><p className="mt-1 text-sm text-slate-600">{d}</p></div>)}</div></div></section>
+    <section id="faq" className="container-x max-w-3xl py-16"><h2 className="h-section">FAQ</h2><div className="mt-6 space-y-3">{FAQ.map(([q, a]) => <details key={q} className="card"><summary className="cursor-pointer font-semibold text-navy">{q}</summary><p className="mt-2 text-sm text-slate-600">{a}</p></details>)}</div></section></>);
+}
