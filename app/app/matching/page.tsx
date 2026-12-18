@@ -5,7 +5,7 @@ export const metadata = { title: "Matching" };
 const usd = (c: number) => (c / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
 export default async function Matching() {
   const sb = supabaseServer();
-  const { data: ms } = await sb.from("matches").select("*, payments(payer,reference,amount_cents)").order("created_at", { ascending: false }).limit(100);
+  const { data: ms } = await sb.from("matches").select("*, payments(payer,reference,amount_cents)").order("created_at", { ascending: false }).order("id").limit(100);
   return (<div className="space-y-8"><div><h1 className="text-2xl font-bold text-navy">Matching</h1><p className="text-sm text-slate-600">Upload invoices and bank payments, run the engine, then approve results.</p></div>
     <MatchingClient />
     <div className="card overflow-x-auto"><h2 className="mb-3 font-bold text-navy">Results</h2>
